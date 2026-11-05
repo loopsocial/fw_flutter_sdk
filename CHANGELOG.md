@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## [2.32.1]
+
+### Fixed
+
+- [iOS] In story blocks with `videoCompleteAction` set to `advanceToNext`, the first video now plays automatically after the feed loops back from the last video. Previously it stayed paused
+
+## [2.32.0]
+
+### Added
+
+- Added `hashtags` to `VideoPlaybackDetails` on iOS and Android. The video's hashtags are delivered on all video playback event paths, such as `onVideoPlayback` and the shopping, CTA and livestream callbacks; an empty list when the video has none
+- Comment giveaways in livestreams and replays on the modern (V2) player: a pill below the title bar shows the prompt and keyword, viewers enter by sending the keyword in chat, and the result sheet lets winners claim their reward
+- Image overlays in livestreams, replays and restreams, positioned and sized from the Business Portal and following the video area through rotation and picture-in-picture
+- Product viewing signals (FOMO) during live broadcasts on the modern (V2) player, showing how many viewers are looking at a product; tapping one follows the same rules as tapping a product card
+
+### Changed
+
+- Replay interactions (polls, questions, giveaways, trivia, comment giveaways and links) are now shown only when the replay interaction setting is enabled in the Business Portal
+- [Android] Upgraded the Android native SDK to 6.37.0
+- [Android] The native SDK now builds against Android 16 (compileSdk and targetSdk 36) and requires `androidx.activity` 1.6.1 or later; host apps that resolve an older version lose the SDK's back-navigation handling
+- Player Deck tracking events now report `player_deck` instead of `carousel` as the `presentation` field
+
+### Fixed
+
+- Restreams and livestreams with a media asset (V2L) source now appear and play in video feeds, on the livestream page and in Player Deck autoplay, including CDN sources
+
 ## [2.31.1]
 
 ### Added

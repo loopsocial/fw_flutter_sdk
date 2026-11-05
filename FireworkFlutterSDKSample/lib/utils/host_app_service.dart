@@ -71,7 +71,7 @@ class HostAppService {
     FWExampleLoggerUtil.log(
       "[Analytics] [Shopping] onShopNow feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus customProductCTAUrl: $customProductCTAUrl customProductCTATitleKey: $customProductCTATitleKey customProductCTATitle: $customProductCTATitle "
       "fwProductId: ${event?.fwProductId} "
-      "productId: ${event?.productId} unitId: ${event?.unitId}",
+      "productId: ${event?.productId} unitId: ${event?.unitId} hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     final widgetInfo = HostAppService.getInstance().widgetInfoMap[feedId];
@@ -121,7 +121,7 @@ class HostAppService {
     FWExampleLoggerUtil.log(
       "[Analytics] [Shopping] onAddToCart feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus customProductCTAUrl: $customProductCTAUrl customProductCTATitleKey: $customProductCTATitleKey customProductCTATitle: $customProductCTATitle "
       "fwProductId: ${event?.fwProductId} "
-      "productId: ${event?.productId} unitId: ${event?.unitId}",
+      "productId: ${event?.productId} unitId: ${event?.unitId} hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     await event?.ctaHandler?.showLoader();
@@ -190,7 +190,7 @@ class HostAppService {
       'productId: ${event.productId} unitId: ${event.unitId} '
       'url: ${event.url} '
       'testResult: ${playerDeckAddToCartTestResult.name} '
-      'testDelay: ${playerDeckAddToCartTestDelay.inMilliseconds}ms',
+      'testDelay: ${playerDeckAddToCartTestDelay.inMilliseconds}ms hashtags: ${video.hashtags}',
       shouldCache: true,
     );
 
@@ -312,7 +312,7 @@ class HostAppService {
     FWExampleLoggerUtil.log(
       "[Analytics] [Shopping] onShoppingSecondaryCTA feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus customProductCTAUrl: $customProductCTAUrl customProductCTATitleKey: $customProductCTATitleKey customProductCTATitle: $customProductCTATitle "
       "fwProductId: ${event?.fwProductId} "
-      "productId: ${event?.productId} unitId: ${event?.unitId}",
+      "productId: ${event?.productId} unitId: ${event?.unitId} hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     await startFloatingPlayerOrClosePlayer();
@@ -328,7 +328,7 @@ class HostAppService {
     final videoType = event?.video.videoType;
     final liveStreamStatus = event?.video.liveStreamStatus;
     FWExampleLoggerUtil.log(
-      "[Analytics] [Shopping] onCustomClickCartIcon feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+      "[Analytics] [Shopping] onCustomClickCartIcon feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     await startFloatingPlayerOrClosePlayer();
@@ -346,7 +346,7 @@ class HostAppService {
     final videoType = event?.video.videoType;
     final liveStreamStatus = event?.video.liveStreamStatus;
     FWExampleLoggerUtil.log(
-      "[Analytics] [Shopping] onUpdateProductDetails feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+      "[Analytics] [Shopping] onUpdateProductDetails feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     if (event == null) {
@@ -509,7 +509,7 @@ class HostAppService {
     final videoType = event?.video?.videoType;
     final liveStreamStatus = event?.video?.liveStreamStatus;
     FWExampleLoggerUtil.log(
-      "[Analytics] [Shopping] onCustomClickLinkButton feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+      "[Analytics] [Shopping] onCustomClickLinkButton feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event?.video?.hashtags}",
       shouldCache: true,
     );
 
@@ -542,7 +542,7 @@ class HostAppService {
     FWExampleLoggerUtil.log(
       "[Analytics] [Shopping] onCustomTapProductCard feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus "
       "fwProductId: ${event?.fwProductId} "
-      "productId: ${event?.productId} unitId: ${event?.unitId}",
+      "productId: ${event?.productId} unitId: ${event?.unitId} hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
 
@@ -561,7 +561,7 @@ class HostAppService {
     FWExampleLoggerUtil.log(
       "[Analytics] [Shopping] onClickProduct feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus "
       "fwProductId: ${event?.fwProductId} "
-      "productId: ${event?.productId} unitId: ${event?.unitId}",
+      "productId: ${event?.productId} unitId: ${event?.unitId} hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
   }
@@ -573,7 +573,7 @@ class HostAppService {
     final videoType = event?.video.videoType;
     final liveStreamStatus = event?.video.liveStreamStatus;
     FWExampleLoggerUtil.log(
-      "[Analytics] [CTA] onCustomCTAClick feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+      "[Analytics] [CTA] onCustomCTAClick feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     final url = event?.url ?? "";
@@ -608,9 +608,10 @@ class HostAppService {
       final progress = event.info.progress;
       final videoType = event.info.videoType;
       final liveStreamStatus = event.info.liveStreamStatus;
+      final hashtags = event.info.hashtags;
 
       FWExampleLoggerUtil.log(
-        "[Analytics] [Playback] onVideoPlayback eventName:$eventName feedId: $feedId videoId: $videoId widgetType: $widgetType duration: $duration progress: $progress videoType: $videoType liveStreamStatus: $liveStreamStatus",
+        "[Analytics] [Playback] onVideoPlayback eventName:$eventName feedId: $feedId videoId: $videoId widgetType: $widgetType duration: $duration progress: $progress videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: $hashtags",
         shouldCache: true,
       );
       switch (eventName) {
@@ -688,7 +689,7 @@ class HostAppService {
       final videoType = event.info.videoType;
       final liveStreamStatus = event.info.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Livestream] onLiveStreamEvent eventName: $eventName feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption}",
+        "[Analytics] [Livestream] onLiveStreamEvent eventName: $eventName feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption} hashtags: ${event.info.video.hashtags}",
         shouldCache: true,
       );
 
@@ -715,7 +716,7 @@ class HostAppService {
       final videoType = event.liveStream.videoType;
       final liveStreamStatus = event.liveStream.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Livestream] onLiveStreamChatEvent eventName: $eventName feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.liveStream.video.videoId} duration: ${event.liveStream.video.duration} caption: ${event.liveStream.video.caption}",
+        "[Analytics] [Livestream] onLiveStreamChatEvent eventName: $eventName feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.liveStream.video.videoId} duration: ${event.liveStream.video.duration} caption: ${event.liveStream.video.caption} hashtags: ${event.liveStream.video.hashtags}",
         shouldCache: true,
       );
       switch (eventName) {
@@ -737,7 +738,7 @@ class HostAppService {
     final videoType = event?.video.videoType;
     final liveStreamStatus = event?.video.liveStreamStatus;
     FWExampleLoggerUtil.log(
-      "[Analytics] [Share] onCustomShareUrl url: ${event?.url} feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+      "[Analytics] [Share] onCustomShareUrl url: ${event?.url} feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event?.video.hashtags}",
       shouldCache: true,
     );
     await Future.delayed(const Duration(seconds: 2));
@@ -755,7 +756,7 @@ class HostAppService {
       final videoType = event.info.videoType;
       final liveStreamStatus = event.info.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Livestream] onCustomLinkInteractionClick title: $title url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption}",
+        "[Analytics] [Livestream] onCustomLinkInteractionClick title: $title url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption} hashtags: ${event.info.video.hashtags}",
         shouldCache: true,
       );
       await startFloatingPlayerOrClosePlayer();
@@ -777,7 +778,7 @@ class HostAppService {
       final videoType = event.info.videoType;
       final liveStreamStatus = event.info.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Livestream] onCustomGiveawayTermsAndConditionsClick name: $name type: $type url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption}",
+        "[Analytics] [Livestream] onCustomGiveawayTermsAndConditionsClick name: $name type: $type url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption} hashtags: ${event.info.video.hashtags}",
         shouldCache: true,
       );
       await startFloatingPlayerOrClosePlayer();
@@ -805,7 +806,7 @@ class HostAppService {
       final videoType = event.info.videoType;
       final liveStreamStatus = event.info.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Livestream] onCustomQuestionTermsAndConditionsClick name: $name url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption}",
+        "[Analytics] [Livestream] onCustomQuestionTermsAndConditionsClick name: $name url: $url feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus videoIdFromVideo: ${event.info.video.videoId} duration: ${event.info.video.duration} caption: ${event.info.video.caption} hashtags: ${event.info.video.hashtags}",
         shouldCache: true,
       );
       await startFloatingPlayerOrClosePlayer();
@@ -832,7 +833,7 @@ class HostAppService {
       final widgetType = FireworkSDK.getInstance().getWidgetType(feedId);
       final videoType = event.video?.videoType;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Video] onCustomVideoQuestionTermsAndConditionsClick name: $name url: $url videoId: $videoId feedId: $feedId widgetType: $widgetType videoType: $videoType",
+        "[Analytics] [Video] onCustomVideoQuestionTermsAndConditionsClick name: $name url: $url videoId: $videoId feedId: $feedId widgetType: $widgetType videoType: $videoType hashtags: ${event.video?.hashtags}",
         shouldCache: true,
       );
       await startFloatingPlayerOrClosePlayer();
@@ -858,7 +859,7 @@ class HostAppService {
       final videoType = event.video.videoType;
       final liveStreamStatus = event.video.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [Interactable] onInteractableEngagement feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus",
+        "[Analytics] [Interactable] onInteractableEngagement feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus hashtags: ${event.video.hashtags}",
         shouldCache: true,
       );
     }
@@ -873,7 +874,7 @@ class HostAppService {
       final videoType = event.video.videoType;
       final liveStreamStatus = event.video.liveStreamStatus;
       FWExampleLoggerUtil.log(
-        "[Analytics] [StoryBlock] onStoryBlockClickToFullScreen feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus ctaActionType: ${event.video.ctaActionType} ctaActionURL: ${event.video.ctaActionURL} progress: ${event.video.progress} duration: ${event.video.duration} playerSizeWidth: ${event.video.playerSize?.width} playerSizeHeight: ${event.video.playerSize?.height} caption: ${event.video.caption} badge: ${event.video.badge} hasCTA: ${event.video.hasCTA}",
+        "[Analytics] [StoryBlock] onStoryBlockClickToFullScreen feedId: $feedId videoId: $videoId widgetType: $widgetType videoType: $videoType liveStreamStatus: $liveStreamStatus ctaActionType: ${event.video.ctaActionType} ctaActionURL: ${event.video.ctaActionURL} progress: ${event.video.progress} duration: ${event.video.duration} playerSizeWidth: ${event.video.playerSize?.width} playerSizeHeight: ${event.video.playerSize?.height} caption: ${event.video.caption} badge: ${event.video.badge} hasCTA: ${event.video.hasCTA} hashtags: ${event.video.hashtags}",
         shouldCache: true,
       );
     }

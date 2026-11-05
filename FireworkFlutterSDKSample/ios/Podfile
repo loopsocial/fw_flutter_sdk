@@ -1,3 +1,8 @@
+# New FireworkVideo versions are published to the Firework specs repository since CocoaPods trunk became read-only.
+# Keep the CDN: Flutter plugins' pods and older FireworkVideo versions are only available there.
+source 'https://github.com/loopsocial/firework_ios_specs.git'
+source 'https://cdn.cocoapods.org/'
+
 # Uncomment this line to define a global platform for your project
 platform :ios, '15.0'
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.

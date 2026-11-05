@@ -2,7 +2,6 @@ package com.loopnow.fondor
 
 import android.content.Context
 import com.firework.imageloading.glide.GlideImageLoaderFactory
-import com.firework.livestream.multihost.MultiHostLivestreamPlayerInitializer
 import com.firework.livestream.singlehost.SingleHostLivestreamPlayerInitializer
 import com.fireworksdk.bridge.flutter.FWFlutterSDK
 import com.fireworksdk.bridge.models.FWSDKInitOptionsModel
@@ -16,7 +15,6 @@ class MainApplication: FlutterApplication() {
     super.onCreate()
 
     FWFlutterSDK.addLivestreamPlayerInitializer(SingleHostLivestreamPlayerInitializer())
-//    FWFlutterSDK.addLivestreamPlayerInitializer(MultiHostLivestreamPlayerInitializer())
 
     FWFlutterSDK.setImageLoader(GlideImageLoaderFactory.createInstance(this))
     FWFlutterSDK.setLanguageSwitchingBehavior(FWSwitchLanguageBehavior.NotRestartingActivity)
