@@ -37,7 +37,7 @@ target 'Runner' do
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
   pod 'LookinServer', :configurations => ['Debug']
-  pod 'FireworkVideoIVSSupport', '0.9.9'
+  pod 'FireworkVideoIVSSupport', '0.9.11'
   pod 'FirebaseCrashlytics'
 end
 

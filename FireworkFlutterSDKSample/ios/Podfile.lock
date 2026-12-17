@@ -32,12 +32,12 @@ PODS:
     - GoogleUtilities/UserDefaults (~> 8.1)
     - nanopb (~> 3.30910.0)
     - PromisesSwift (~> 2.1)
-  - FireworkVideo (1.48.3)
-  - FireworkVideoIVSSupport (0.9.9):
+  - FireworkVideo (1.49.2)
+  - FireworkVideoIVSSupport (0.9.11):
     - AmazonIVSPlayer (= 1.38.0)
   - Flutter (1.0.0)
   - fw_flutter_sdk (1.0.0):
-    - FireworkVideo (= 1.48.3)
+    - FireworkVideo (= 1.49.2)
     - Flutter
   - GoogleDataTransport (10.1.1):
     - nanopb (~> 3.30910.0)
@@ -76,7 +76,7 @@ PODS:
 
 DEPENDENCIES:
   - FirebaseCrashlytics
-  - FireworkVideoIVSSupport (= 0.9.9)
+  - FireworkVideoIVSSupport (= 0.9.11)
   - Flutter (from `Flutter`)
   - fw_flutter_sdk (from `.symlinks/plugins/fw_flutter_sdk/ios`)
   - LookinServer
@@ -125,10 +125,10 @@ SPEC CHECKSUMS:
   FirebaseInstallations: f70a49eed611f5602f373e40974b3b01556ac217
   FirebaseRemoteConfigInterop: 90659b3cac8f6de884f2d930fbdbeb711533e142
   FirebaseSessions: 39bcaa7c16b5d8b91d58f495f29ce2988d2f915c
-  FireworkVideo: 94bbefa0f5a2241ccd074c8ad818763f091a477a
-  FireworkVideoIVSSupport: 872be4e6863b618967cb7b8731c5c62df877d27e
+  FireworkVideo: 32c3420aeb320657cad649d63a57b790dd228743
+  FireworkVideoIVSSupport: 4a810daf04e153c3499567b5893675fbf5560d45
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  fw_flutter_sdk: 5b094e8e0339c888f600e7f873d2e0172ceffdbe
+  fw_flutter_sdk: acd503898d94b150f5d9eed9b55e3b44bea2f838
   GoogleDataTransport: a24e58982ab3ba2f64d79613e027fe7f57e88539
   GoogleUtilities: 7dc09b3fa9ecb5c2298b952313d14628b61b9da3
   LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
@@ -139,6 +139,6 @@ SPEC CHECKSUMS:
   sqflite_darwin: 20b2a3a3b70e43edae938624ce550a3cbf66a3d0
   webview_flutter_wkwebview: 1821ceac936eba6f7984d89a9f3bcb4dea99ebb2
 
-PODFILE CHECKSUM: 4ddddc439029233982beb89bc63832952e1a2651
+PODFILE CHECKSUM: b290bc1ac7ab1cfb2f8625d1717d132f7dbe46ef
 
 COCOAPODS: 1.17.0

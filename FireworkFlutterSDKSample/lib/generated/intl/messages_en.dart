@@ -236,6 +236,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Enable horizontal layout"),
         "enableKeepingAlive":
             MessageLookupByLibrary.simpleMessage("Enable Keeping Alive"),
+        "enableLivestreamRedesign":
+            MessageLookupByLibrary.simpleMessage("Livestream redesign"),
         "enableOnVideoPlaybackLog":
             MessageLookupByLibrary.simpleMessage("Enable onVideoPlayback log"),
         "enableOnVideoPlaybackLogSuccessfully":

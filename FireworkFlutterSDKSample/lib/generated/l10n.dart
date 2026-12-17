@@ -3131,6 +3131,16 @@ class S {
     );
   }
 
+  /// `Livestream redesign`
+  String get enableLivestreamRedesign {
+    return Intl.message(
+      'Livestream redesign',
+      name: 'enableLivestreamRedesign',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Visibility`
   String get visibilityOptions {
     return Intl.message(

@@ -73,6 +73,11 @@ class _PlayerConfigurationScreenState extends State<PlayerConfigurationScreen> {
               const SizedBox(
                 height: 20,
               ),
+              // Takes effect with the V2 livestream player design, set in More.
+              _buildEnableLivestreamRedesign(context),
+              const SizedBox(
+                height: 20,
+              ),
               _buildVideoCompleteActionSegmentedControl(context),
               const SizedBox(
                 height: 20,
@@ -438,6 +443,21 @@ class _PlayerConfigurationScreenState extends State<PlayerConfigurationScreen> {
       },
       title: Text(
         S.of(context).enableHorizontalLayout,
+      ),
+    );
+  }
+
+  Widget _buildEnableLivestreamRedesign(BuildContext context) {
+    return CheckboxListTile(
+      contentPadding: EdgeInsets.zero,
+      value: _resultConfig.enableLivestreamRedesign ?? false,
+      onChanged: (value) {
+        setState(() {
+          _resultConfig.enableLivestreamRedesign = value ?? false;
+        });
+      },
+      title: Text(
+        S.of(context).enableLivestreamRedesign,
       ),
     );
   }

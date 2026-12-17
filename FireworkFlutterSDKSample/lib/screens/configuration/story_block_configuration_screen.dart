@@ -268,6 +268,12 @@ class _StoryBlockConfigurationScreenState
                   ),
                 ],
               ),
+              const SizedBox(
+                height: 20,
+              ),
+              // Takes effect with the V2 livestream player design, set in More.
+              // Also applies to the story block's full screen player.
+              _buildEnableLivestreamRedesign(context),
               if (defaultTargetPlatform == TargetPlatform.iOS)
                 const SizedBox(
                   height: 20,
@@ -1605,6 +1611,21 @@ class _StoryBlockConfigurationScreenState
       },
       title: Text(
         S.of(context).enableHorizontalLayout,
+      ),
+    );
+  }
+
+  Widget _buildEnableLivestreamRedesign(BuildContext context) {
+    return CheckboxListTile(
+      contentPadding: EdgeInsets.zero,
+      value: _resultConfig.enableLivestreamRedesign ?? false,
+      onChanged: (value) {
+        setState(() {
+          _resultConfig.enableLivestreamRedesign = value ?? false;
+        });
+      },
+      title: Text(
+        S.of(context).enableLivestreamRedesign,
       ),
     );
   }
