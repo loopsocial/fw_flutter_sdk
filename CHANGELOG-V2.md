@@ -1,5 +1,39 @@
 # CHANGELOG
 
+## [2.33.0]
+
+### Added
+
+- Offers in trailers, live broadcasts and replays on the modern (V2) livestream player, showing the product discounts, gifts, coupon codes and announcements set in the Business Portal
+- A video quality menu, with a low-latency switch, for live broadcasts and restreams
+- A countdown in the livestream chat input on the modern (V2) player when a viewer sends messages faster than the chat rate limit allows
+- Videos imported from Pinterest now show the Pinterest icon and the creator's username
+- `enableLivestreamRedesign` in `VideoPlayerConfiguration` and `StoryBlockConfiguration` to opt in to the redesigned layout of the modern (V2) livestream player, with a compact pinned message card, swipe to clear the screen, new replay controls and a landscape layout. It is off by default
+- [iOS] Support for iPhone Duo
+- [Android] A story block embedded in a page shows Offers in trailers and replays, whether `enableLivestreamRedesign` is on or off. The panel opens inside the story block, and a drag over it moves the panel, not the page that scrolls behind it
+
+### Changed
+
+- [iOS] `FireworkVideoIVSSupport` must now be 0.9.11 or later. If your app uses it, update the version in `ios/Podfile` and run `pod install --repo-update`, or the iOS build fails
+- [iOS] Ads come only from FWAI interstitial and in-feed placements and from direct ads. Ad settings that use client side (CSAI) or server side (SSAI) insertion no longer show ads
+- [Android] Upgraded the Android native SDK to 6.38.1. If your app overrides `fwNativeVersion`, set it to 6.38.0 or later, or the Android build fails
+- [Android] Glide is now the default image loader, so `FWFlutterSDK.setImageLoader(...)` and the `com.firework.external.imageloading:glide` dependency are optional
+- [Android] The SDK no longer clears Glide's disk cache, which also held images cached by your app
+- Livestream flash deals now follow their start and end times and the changes the host makes during the broadcast
+- Imported TikTok, Instagram, YouTube and Pinterest videos now follow the Social Attribution and Navigation Enabled settings in the Business Portal
+- [Android] `openVideoPlayer` with a share link that contains `fw_video` and `fw_channel` now opens only the shared video, as on iOS
+- [Android] Prices shown with a currency code now have a space between the code and the amount, for example `AED 59.00`
+- [Android] The SDK's fullscreen player activities are no longer exported, so other apps cannot start them. If your app's `AndroidManifest.xml` redeclares `com.firework.player.pager.PlayerActivity` with `android:exported="true"`, remove that attribute, or the manifest merge fails
+
+### Removed
+
+- [Android] Removed the multi-host livestream player. Remove the `com.firework.external.livestream:multiHostPlayer` dependency and `MultiHostLivestreamPlayerInitializer` from your app. Multi-host livestreams now play through `singleHostPlayer`
+- [Android] Removed the Picasso image loader. If your app uses it, remove the `com.firework.external.imageloading:picasso` dependency and the `PicassoImageLoaderFactory` code, or the Android build fails. Images now load with Glide
+
+### Fixed
+
+- Bug fix and improvements
+
 ## [2.32.1]
 
 ### Fixed
