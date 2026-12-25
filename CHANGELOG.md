@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [2.33.1]
+
+### Fixed
+
+- [Android] Viewers who join a livestream after a product was pinned now see the pinned product card. Previously the card could be missing until the host pinned a product again
+- [Android] After reconnecting to a livestream on the modern (V2) player, a product card that the host unpinned while the viewer was offline is no longer shown
+
 ## [2.33.0]
 
 ### Added

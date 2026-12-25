@@ -316,10 +316,10 @@ packages:
     dependency: "direct main"
     description:
       name: fw_flutter_sdk
-      sha256: "4c1b5d1f396a08634f548d3cfe1fe0131f327709ce3b2075da1f89bb93a458d0"
+      sha256: "34ed15e57121e8d11e93f1cad3a4f3e717cdb4d004d42a19514306a51fc3fbb8"
       url: "https://pub.dev"
     source: hosted
-    version: "2.33.0"
+    version: "2.33.1"
   glob:
     dependency: transitive
     description:
